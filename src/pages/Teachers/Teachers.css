@@ -1,0 +1,161 @@
+.teachers {
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding: 6rem 5% 2rem;
+}
+
+.teachers-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.teacher-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.teacher-card:hover {
+  transform: translateY(-5px);
+}
+
+.teacher-avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.avatar-icon {
+  color: white;
+}
+
+.teacher-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.teacher-position {
+  color: #667eea;
+  margin-bottom: 1rem;
+}
+
+.teacher-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.teacher-courses h4 {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.courses-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.course-tag {
+  padding: 0.3rem 0.8rem;
+  background: #f0f0f0;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.btn-contact {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.btn-contact:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .teachers {
+    padding: 5rem 1rem 2rem;
+  }
+  
+  .page-title {
+    font-size: 2rem;
+  }
+  
+  .teachers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.dark-mode .teachers {
+  background: #1e1e1e;
+}
+
+body.dark-mode .teacher-card {
+  background: #2a2a2a;
+}
+
+body.dark-mode .teacher-name {
+  color: #ffffff;
+}
+
+body.dark-mode .teacher-position {
+  color: #64b5f6;
+}
+
+body.dark-mode .teacher-stats {
+  color: #cccccc;
+}
+
+body.dark-mode .teacher-courses h4 {
+  color: #ffffff;
+}
+
+body.dark-mode .course-tag {
+  background: #3a3a3a;
+  color: #cccccc;
+}

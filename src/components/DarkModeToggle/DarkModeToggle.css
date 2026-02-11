@@ -1,0 +1,206 @@
+/* CSS Icons for Dark Mode Toggle */
+.icon-moon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.icon-moon::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-left-color: transparent;
+  border-top-color: transparent;
+  transform: rotate(45deg);
+}
+
+.icon-sun {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.icon-sun::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.icon-sun::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 16px;
+  background: currentColor;
+  box-shadow: 
+    0 0 0 2px transparent,
+    6px 0 0 0 currentColor,
+    -6px 0 0 0 currentColor,
+    0 6px 0 0 currentColor,
+    0 -6px 0 0 currentColor,
+    4px 4px 0 0 currentColor,
+    -4px 4px 0 0 currentColor,
+    4px -4px 0 0 currentColor,
+    -4px -4px 0 0 currentColor;
+}
+
+.dark-mode-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 60px;
+  height: 30px;
+}
+
+.dark-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+.toggle-track {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+  border-radius: 25px;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .toggle-track {
+  background: linear-gradient(45deg, #2a2a2a, #1a1a1a);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 152, 91, 0.4);
+}
+
+body.dark-mode .toggle-thumb {
+  left: calc(100% - 27px);
+  background: var(--gradient-accent);
+  box-shadow: 0 2px 8px rgba(0, 152, 91, 0.4);
+}
+
+.icon {
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.sun {
+  animation: rotateSun 10s linear infinite;
+}
+
+.moon {
+  animation: rotateMoon 15s linear infinite;
+}
+
+@keyframes rotateSun {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateMoon {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Hover effects */
+.dark-mode-toggle:hover .toggle-thumb {
+  transform: scale(1.1);
+}
+
+.dark-mode-toggle:active .toggle-thumb {
+  transform: scale(0.95);
+}
+
+/* Dark mode transition for entire page */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Dark mode for common elements */
+body.dark-mode .hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+body.dark-mode .features {
+  background: #1e1e1e;
+}
+
+body.dark-mode .section-title {
+  color: #ffffff;
+}
+
+body.dark-mode .feature-card {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+body.dark-mode .feature-card h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .feature-card p {
+  color: #cccccc;
+}
+
+body.dark-mode .courses-preview {
+  background: #1e1e1e;
+}
+
+body.dark-mode .course-card {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+body.dark-mode .course-card h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .course-card p {
+  color: #cccccc;
+}
+
+body.dark-mode .course-info {
+  border-top-color: #444444;
+}
+
+body.dark-mode .stats {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
