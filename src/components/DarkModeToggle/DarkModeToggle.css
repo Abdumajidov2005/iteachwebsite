@@ -4,10 +4,11 @@
   width: 16px;
   height: 16px;
   position: relative;
+  z-index: 2;
 }
 
 .icon-moon::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 2px;
   left: 2px;
@@ -25,10 +26,11 @@
   width: 16px;
   height: 16px;
   position: relative;
+  z-index: 2;
 }
 
 .icon-sun::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -40,7 +42,7 @@
 }
 
 .icon-sun::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 50%;
@@ -48,7 +50,7 @@
   width: 2px;
   height: 16px;
   background: currentColor;
-  box-shadow: 
+  box-shadow:
     0 0 0 2px transparent,
     6px 0 0 0 currentColor,
     -6px 0 0 0 currentColor,
@@ -60,79 +62,106 @@
     -4px -4px 0 0 currentColor;
 }
 
+/* Enhanced Dark Mode Toggle */
 .dark-mode-toggle {
   background: none;
   border: none;
   cursor: pointer;
   padding: 0.5rem;
-  border-radius: 25px;
-  transition: all 0.3s ease;
+  border-radius: 50px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  width: 60px;
-  height: 30px;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.dark-mode-toggle:hover {
-  transform: scale(1.1);
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
 }
 
 .toggle-track {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
-  border-radius: 25px;
   position: relative;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  width: 70px;
+  height: 36px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50px;
+  padding: 3px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body.dark-mode .toggle-track {
-  background: linear-gradient(45deg, #2a2a2a, #1a1a1a);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+.dark-mode .toggle-track {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(30, 60, 114, 0.4);
 }
 
 .toggle-thumb {
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 24px;
-  height: 24px;
-  background: var(--gradient-primary);
+  width: 30px;
+  height: 30px;
+  background: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 152, 91, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
 }
 
-body.dark-mode .toggle-thumb {
-  left: calc(100% - 27px);
-  background: var(--gradient-accent);
-  box-shadow: 0 2px 8px rgba(0, 152, 91, 0.4);
+.dark-mode .toggle-thumb {
+  left: calc(100% - 33px);
+  background: #1a1a2e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
-.icon {
-  font-size: 12px;
-  transition: all 0.3s ease;
+.thumb-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667eea;
+  transition: color 0.4s ease;
 }
 
-.sun {
-  animation: rotateSun 10s linear infinite;
+.dark-mode .thumb-content {
+  color: #ffd700;
 }
 
-.moon {
-  animation: rotateMoon 15s linear infinite;
+/* Sun Rays */
+.sun-ray {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  background: #ffd700;
+  border-radius: 1px;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes rotateSun {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.dark-mode .sun-ray {
+  opacity: 0;
+  transform: scale(0);
 }
 
-@keyframes rotateMoon {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
+:not(.dark-mode) .sun-ray {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Hover effects */
@@ -146,7 +175,9 @@ body.dark-mode .toggle-thumb {
 
 /* Dark mode transition for entire page */
 body {
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 body.dark-mode {

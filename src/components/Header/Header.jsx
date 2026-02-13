@@ -41,47 +41,79 @@ const Header = () => {
         <nav className={`nav ${isMenuOpen ? "mobile-open" : ""}`}>
           <ul className="nav-list">
             <li>
-              <Link to="/" className={`nav-link ${isActive("/") ? "active" : ""}`} onClick={closeMenu}>
+              <Link
+                to="/"
+                className={`nav-link ${isActive("/") ? "active" : ""}`}
+                onClick={closeMenu}
+              >
                 Bosh sahifa
               </Link>
             </li>
             <li className="dropdown">
-              <div className={`nav-link dropdown-toggle ${isActive("/courses") ? "active" : ""}`}>
-                <Link to="/courses" onClick={closeMenu}>Kurslar</Link>
+              <div
+                className={`nav-link dropdown-toggle ${isActive("/courses") ? "active" : ""}`}
+              >
+                <Link to="/courses" onClick={closeMenu}>
+                  Kurslar
+                </Link>
                 <span className="icon-chevron-down"></span>
               </div>
               <ul className="dropdown-menu">
                 <li>
-                  <Link to="/courses#web" onClick={closeMenu}>Web Development</Link>
+                  <Link to="/courses#web" onClick={closeMenu}>
+                    Web Development
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/courses#mobile" onClick={closeMenu}>Mobile Development</Link>
+                  <Link to="/courses#mobile" onClick={closeMenu}>
+                    Mobile Development
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/courses#ai" onClick={closeMenu}>AI & Machine Learning</Link>
+                  <Link to="/courses#ai" onClick={closeMenu}>
+                    AI & Machine Learning
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/courses#cyber" onClick={closeMenu}>Cyber Security</Link>
+                  <Link to="/courses#cyber" onClick={closeMenu}>
+                    Cyber Security
+                  </Link>
                 </li>
               </ul>
             </li>
             <li>
-              <Link to="/teachers" className={`nav-link ${isActive("/teachers") ? "active" : ""}`} onClick={closeMenu}>
+              <Link
+                to="/teachers"
+                className={`nav-link ${isActive("/teachers") ? "active" : ""}`}
+                onClick={closeMenu}
+              >
                 O'qituvchilar
               </Link>
             </li>
             <li>
-              <Link to="/about" className={`nav-link ${isActive("/about") ? "active" : ""}`} onClick={closeMenu}>
+              <Link
+                to="/about"
+                className={`nav-link ${isActive("/about") ? "active" : ""}`}
+                onClick={closeMenu}
+              >
                 Biz haqimizda
               </Link>
             </li>
             <li>
-              <Link to="/blog" className={`nav-link ${isActive("/blog") ? "active" : ""}`} onClick={closeMenu}>
+              <Link
+                to="/blog"
+                className={`nav-link ${isActive("/blog") ? "active" : ""}`}
+                onClick={closeMenu}
+              >
                 Blog
               </Link>
             </li>
             <li>
-              <Link to="/contact" className={`nav-link ${isActive("/contact") ? "active" : ""}`} onClick={closeMenu}>
+              <Link
+                to="/contact"
+                className={`nav-link ${isActive("/contact") ? "active" : ""}`}
+                onClick={closeMenu}
+              >
                 Aloqa
               </Link>
             </li>
@@ -100,7 +132,9 @@ const Header = () => {
             </a>
           </div>
           <DarkModeToggle />
-          <Link to="/admission" className="btn-admission">Qabul</Link>
+          <Link to="/admission" className="btn-admission">
+            Qabul
+          </Link>
           <button className="btn-menu" onClick={toggleMenu}>
             <span className={isMenuOpen ? "icon-x" : "icon-menu"}></span>
           </button>
